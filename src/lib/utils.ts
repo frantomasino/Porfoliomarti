@@ -34,7 +34,11 @@ export function contactWhatsAppText(input: {
   return lines.join("\n").trim();
 }
 
-export function whatsappUrl(phone: string, text = "") {
+// Mensaje que se abre escrito en WhatsApp cuando alguien toca el botón o el número.
+export const WHATSAPP_DEFAULT_MESSAGE =
+  "Hola! Quisiera realizar una consulta sobre un proyecto de arquitectura e interiorismo. Me gustaría recibir más información. Gracias!";
+
+export function whatsappUrl(phone: string, text = WHATSAPP_DEFAULT_MESSAGE) {
   const digits = whatsappDigits(phone);
   if (digits.length < 10) return "";
   const base = `https://wa.me/${digits}`;

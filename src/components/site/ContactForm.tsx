@@ -57,12 +57,15 @@ export function ContactForm({
   if (status === "sent") {
     return (
       <div>
-        <p className="font-serif text-3xl">Gracias.</p>
-        <p className="mt-3 max-w-md text-sm leading-relaxed text-stone">
+        <p className="font-serif text-3xl font-light text-ink">Gracias.</p>
+        <p className="mt-3 max-w-md text-sm font-light leading-relaxed text-stone">
           Recibimos tu consulta. Queda guardada en el estudio.
         </p>
         {mail ? (
-          <a className="mt-6 inline-flex min-h-11 items-center text-[11px] uppercase tracking-[0.18em] text-bronze" href={mail}>
+          <a
+            className="mt-6 inline-flex min-h-11 items-center text-[11px] uppercase tracking-[0.18em] text-bronze"
+            href={mail}
+          >
             Escribir por mail
           </a>
         ) : null}
@@ -72,48 +75,61 @@ export function ContactForm({
 
   return (
     <form onSubmit={onSubmit} className="grid gap-5">
-      <label className="grid gap-2 text-[11px] uppercase tracking-[0.2em] text-stone">
-        Nombre
+      <h2 className="font-serif text-[1.65rem] font-light leading-snug text-ink sm:text-[1.85rem]">
+        Contame un poco más
+      </h2>
+
+      <label className="grid gap-2 text-[10px] uppercase tracking-[0.2em] text-stone">
+        <span>Nombre</span>
         <input
           required
           name="name"
           autoComplete="name"
-          className="border-b border-line bg-transparent py-3 text-base tracking-normal text-ink outline-none transition-colors focus:border-ink"
+          placeholder="Tu nombre"
+          className="w-full border border-ink/15 bg-paper/75 px-3.5 py-2.5 font-sans text-sm text-ink placeholder:text-stone/50 outline-none transition-colors focus:border-ink"
         />
       </label>
-      <label className="grid gap-2 text-[11px] uppercase tracking-[0.2em] text-stone">
-        Email
+
+      <label className="grid gap-2 text-[10px] uppercase tracking-[0.2em] text-stone">
+        <span>Email</span>
         <input
           required
           type="email"
           name="email"
           autoComplete="email"
-          className="border-b border-line bg-transparent py-3 text-base tracking-normal text-ink outline-none transition-colors focus:border-ink"
+          placeholder="tu@email.com"
+          className="w-full border border-ink/15 bg-paper/75 px-3.5 py-2.5 font-sans text-sm text-ink placeholder:text-stone/50 outline-none transition-colors focus:border-ink"
         />
       </label>
-      <label className="grid gap-2 text-[11px] uppercase tracking-[0.2em] text-stone">
-        Teléfono
+
+      <label className="grid gap-2 text-[10px] uppercase tracking-[0.2em] text-stone">
+        <span>Teléfono (opcional)</span>
         <input
           name="phone"
           autoComplete="tel"
           inputMode="tel"
-          className="border-b border-line bg-transparent py-3 text-base tracking-normal text-ink outline-none transition-colors focus:border-ink"
+          placeholder="Tu teléfono"
+          className="w-full border border-ink/15 bg-paper/75 px-3.5 py-2.5 font-sans text-sm tabular-nums text-ink placeholder:text-stone/50 outline-none transition-colors focus:border-ink"
         />
       </label>
-      <label className="grid gap-2 text-[11px] uppercase tracking-[0.2em] text-stone">
-        Mensaje
+
+      <label className="grid gap-2 text-[10px] uppercase tracking-[0.2em] text-stone">
+        <span>Mensaje</span>
         <textarea
           required
           name="message"
-          rows={5}
-          className="border-b border-line bg-transparent py-3 text-base tracking-normal text-ink outline-none transition-colors focus:border-ink"
+          rows={4}
+          placeholder="¿Qué espacio querés transformar?"
+          className="w-full resize-y border border-ink/15 bg-paper/75 px-3.5 py-2.5 font-sans text-sm text-ink placeholder:text-stone/50 outline-none transition-colors focus:border-ink"
         />
       </label>
+
       {error ? <p className="text-sm text-bronze">{error}</p> : null}
+
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-4 w-full bg-ink px-8 py-3.5 text-[11px] uppercase tracking-[0.22em] text-ivory transition-opacity hover:opacity-80 disabled:opacity-50 md:w-fit"
+        className="mt-2 w-full bg-ink px-6 py-3.5 text-[11px] uppercase tracking-[0.22em] text-ivory transition-opacity hover:opacity-85 disabled:opacity-50"
       >
         {status === "sending" ? "Enviando…" : "Enviar consulta"}
       </button>

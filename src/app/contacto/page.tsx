@@ -32,7 +32,7 @@ export default async function ContactPage() {
   const hasAside = Boolean(intro) || Boolean(site.location) || Boolean(mail) || Boolean(site.phone);
 
   return (
-    <SiteShell site={site}>
+    <SiteShell site={site} hideFooterCta>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: site.studio_name || site.full_name, path: "/" },

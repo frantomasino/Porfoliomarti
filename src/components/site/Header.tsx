@@ -28,6 +28,7 @@ export function Header({ name, profession, instagram, logoUrl, home = false, pho
   const wa = whatsappUrl(phone);
   const mail = mailtoUrl(email);
   const links = [
+    ...(!home && pathname !== "/" ? [{ href: "/", label: "Inicio" }] : []),
     { href: "/proyectos", label: labels.nav_projects },
     { href: "/estudio", label: labels.nav_about },
     { href: "/contacto", label: labels.nav_contact },
@@ -122,7 +123,7 @@ export function Header({ name, profession, instagram, logoUrl, home = false, pho
             )}
           >
             {links.map((link) => {
-              const current = pathname.startsWith(link.href);
+              const current = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
               return (
                 <Link
                   key={link.href}
@@ -158,16 +159,18 @@ export function Header({ name, profession, instagram, logoUrl, home = false, pho
             <Link href="/" className="display-sm py-3" onClick={() => setOpen(false)}>
               Inicio
             </Link>
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="display-sm py-3"
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {links
+              .filter((link) => link.href !== "/")
+              .map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="display-sm py-3"
+                  onClick={() => setOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
           </div>
           <div className="flex flex-col gap-2 pb-2">
             {wa ? (

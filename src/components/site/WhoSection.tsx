@@ -15,50 +15,64 @@ export function WhoSection({
 
   return (
     <section
-      className={`mx-auto grid max-w-7xl items-end gap-10 px-6 py-16 md:gap-20 md:px-12 md:py-32 lg:px-16 ${
-        hasPortrait ? "md:grid-cols-[0.9fr_1.1fr]" : ""
+      className={`mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:gap-20 md:px-12 md:py-28 lg:px-16 ${
+        hasPortrait ? "md:grid-cols-[0.88fr_1.12fr]" : ""
       }`}
     >
       {hasPortrait ? (
-        <div
-          className={`group relative aspect-[4/5] overflow-hidden bg-line ${
-            compact ? "max-h-[42svh] md:max-h-[28rem]" : "max-h-[48svh] md:max-h-none"
-          }`}
-        >
-          <Photo
-            src={site.portrait_url}
-            alt={site.full_name}
-            className="slide-zoom absolute inset-0 h-full w-full object-cover object-center"
-          />
-        </div>
+        <figure className="mx-auto w-full max-w-[26rem]">
+          <div
+            className={`group relative aspect-[4/5] overflow-hidden bg-line ${
+              compact ? "max-h-[42svh] md:max-h-[28rem]" : "max-h-[56svh] md:max-h-none"
+            }`}
+          >
+            <Photo
+              src={site.portrait_url}
+              alt={site.full_name}
+              className="slide-zoom absolute inset-0 h-full w-full object-cover object-center"
+            />
+          </div>
+          <figcaption className="mt-3 text-[10px] uppercase tracking-[0.22em] text-stone">
+            Un detalle del estudio
+          </figcaption>
+        </figure>
       ) : null}
-      <div>
-        <p className="kicker text-stone">{labels.who}</p>
-        <h2 className="display-sm mt-4">{site.full_name}</h2>
-        <div className="rule mt-6 max-w-[4rem]" />
-        <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-bronze">
+
+      <div className="max-w-lg">
+        <p className="text-[11px] uppercase tracking-[0.22em] text-stone">{labels.who}</p>
+
+        <h2 className="mt-4 font-serif text-[clamp(2.8rem,5vw,4.2rem)] font-light leading-[1.02] tracking-tight text-ink">
+          {site.full_name}
+        </h2>
+
+        <p className="mt-4 text-[10px] uppercase tracking-[0.22em] text-stone">
           {[site.profession, site.studio_name].filter(Boolean).join(" · ")}
         </p>
+
         {site.bio ? (
-          <p className="mt-8 max-w-xl text-[0.95rem] leading-[1.75] text-stone">{site.bio}</p>
+          <p className="mt-7 text-sm font-light leading-[1.85] text-stone">{site.bio}</p>
         ) : null}
+
         {!compact && site.philosophy ? (
-          <p className="mt-5 max-w-xl text-[0.95rem] leading-[1.75] text-stone">{site.philosophy}</p>
+          <p className="mt-5 text-sm font-light leading-[1.85] text-stone">{site.philosophy}</p>
         ) : null}
-        <div className={`flex flex-wrap items-center gap-3 ${site.bio ? "mt-10" : "mt-6"}`}>
+
+        <div className={`flex flex-wrap items-center gap-3 ${site.bio ? "mt-9" : "mt-6"}`}>
           {compact ? (
             <Link
               href="/estudio"
-              className="inline-flex min-h-11 items-center border border-ink px-6 text-[11px] uppercase tracking-[0.22em] transition-colors hover:bg-ink hover:text-ivory"
+              className="inline-flex min-h-11 items-center gap-3 border border-ink/70 px-6 py-3 text-[10px] uppercase tracking-[0.22em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-ivory"
             >
-              {labels.know_more}
+              <span>{labels.know_more}</span>
+              <span aria-hidden="true">↗</span>
             </Link>
           ) : (
             <Link
               href="/proyectos"
-              className="inline-flex min-h-11 items-center border border-ink px-6 text-[11px] uppercase tracking-[0.22em] transition-colors hover:bg-ink hover:text-ivory"
+              className="inline-flex min-h-11 items-center gap-3 border border-ink/70 px-6 py-3 text-[10px] uppercase tracking-[0.22em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-ivory"
             >
-              {labels.see_works}
+              <span>{labels.see_works}</span>
+              <span aria-hidden="true">↗</span>
             </Link>
           )}
         </div>

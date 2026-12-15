@@ -380,10 +380,24 @@ export function SiteForm({ embedded = false }: { embedded?: boolean } = {}) {
         </div>
 
         <div className="grid gap-5 border border-line bg-ivory px-5 py-6">
-          <p className="text-sm font-medium">Cómo trabaja</p>
+          <p className="text-sm font-medium">Cómo trabajamos</p>
           <p className="text-sm leading-relaxed text-stone">
             Estos tres pasos salen en el sitio si no cargás servicios más abajo.
           </p>
+          <Field label="Antetítulo (texto chico arriba)">
+            <input
+              className={fieldClass}
+              value={labels.how_works_kicker}
+              onChange={(e) => updateLabel("how_works_kicker", e.target.value)}
+            />
+          </Field>
+          <Field label="Título de la sección">
+            <input
+              className={fieldClass}
+              value={labels.how_works}
+              onChange={(e) => updateLabel("how_works", e.target.value)}
+            />
+          </Field>
           <Field label="1 — título">
             <input className={fieldClass} value={labels.how_1_title} onChange={(e) => updateLabel("how_1_title", e.target.value)} />
           </Field>
@@ -443,9 +457,6 @@ export function SiteForm({ embedded = false }: { embedded?: boolean } = {}) {
             </Field>
             <Field label="Servicios">
               <input className={fieldClass} value={labels.services} onChange={(e) => updateLabel("services", e.target.value)} />
-            </Field>
-            <Field label="Cómo trabaja">
-              <input className={fieldClass} value={labels.how_works} onChange={(e) => updateLabel("how_works", e.target.value)} />
             </Field>
             <Field label="Práctica">
               <input className={fieldClass} value={labels.practice} onChange={(e) => updateLabel("practice", e.target.value)} />
