@@ -18,7 +18,8 @@ export function Footer({
 }) {
   const pathname = usePathname();
   const isContactRoute = pathname === "/contacto" || pathname?.startsWith("/contacto/");
-  const shouldHideCta = hideCta || Boolean(isContactRoute);
+  const isProjectDetailRoute = Boolean(pathname?.startsWith("/proyectos/") && pathname !== "/proyectos");
+  const shouldHideCta = hideCta || Boolean(isContactRoute) || isProjectDetailRoute;
 
   const labels = siteLabels(site);
   const intro = contactIntro(labels);
