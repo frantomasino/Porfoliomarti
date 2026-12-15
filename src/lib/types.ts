@@ -51,30 +51,31 @@ export type SiteTheme = {
   sections: Record<ThemeSectionId, SectionPalette>;
 };
 
-export type SiteLabels = {
-  nav_projects: string;
-  nav_about: string;
-  nav_contact: string;
-  who: string;
-  works: string;
-  selection: string;
-  archive: string;
-  contact: string;
-  conversemos: string;
-  see_works: string;
-  know_more: string;
-  services: string;
-  how_works: string;
-  practice: string;
-  education: string;
-  notes: string;
-  contact_intro: string;
-  how_1_title: string;
-  how_1_body: string;
-  how_2_title: string;
-  how_2_body: string;
-  how_3_title: string;
-  how_3_body: string;
+export type SiteProfile = {
+  id?: string;
+  studio_name: string;
+  full_name: string;
+  profession: string;
+  tagline?: string;
+  bio?: string;
+  philosophy?: string;
+  location: string;
+  email: string;
+  phone: string;
+  instagram: string;
+  linkedin?: string;
+  hero_image_url?: string;
+  portrait_url?: string;
+  logo_url: string;
+  favicon_url?: string;
+  banner_url?: string;
+  seo_title?: string;
+  seo_description?: string;
+  founded_year?: number;
+  hero_title?: string;
+  hero_subtitle?: string;
+  theme?: Partial<SiteTheme> | null;
+  labels?: Partial<SiteLabels> | null;
 };
 
 export type PageSection = {
