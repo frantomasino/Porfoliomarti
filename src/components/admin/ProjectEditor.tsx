@@ -333,7 +333,7 @@ export function ProjectEditor({
               checked={project.featured}
               onChange={(e) => update("featured", e.target.checked)}
             />
-            Destacada en el inicio
+            Destacada (prioridad en las fotos de portada)
           </label>
           <label className="flex min-h-11 items-center gap-2">
             <input

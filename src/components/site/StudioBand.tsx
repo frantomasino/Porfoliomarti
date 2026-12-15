@@ -21,13 +21,7 @@ export function StudioBand({ site, media }: { site: SiteProfile; media: string[]
         <Reveal>
           <div className="mx-auto grid max-w-7xl items-center gap-10 border-y border-line px-6 py-16 md:grid-cols-[minmax(0,0.85fr)_1.15fr] md:gap-16 md:px-12 md:py-24 lg:px-16">
             {cube ? (
-              <div className="flex aspect-square items-center justify-center bg-ivory px-8 py-10 md:aspect-auto md:min-h-[22rem] md:px-12 md:py-14">
-                <Photo
-                  src={cube}
-                  alt={brand}
-                  className="h-auto max-h-[70vw] w-auto max-w-[16rem] object-contain md:max-h-[22rem] md:max-w-[20rem]"
-                />
-              </div>
+              <Photo src={cube} alt={brand} className="mx-auto block h-auto w-full max-w-md" />
             ) : (
               <div className="hidden md:block" />
             )}

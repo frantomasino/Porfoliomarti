@@ -32,11 +32,12 @@ export default async function HomePage() {
   const labels = siteLabels(site);
   const theme = mergeTheme(site.theme);
   const featured = projects.filter((project) => project.featured).slice(0, 3);
-  const works = featured.length ? featured : projects.slice(0, 3);
-  const heroPhotos = homeHeroPhotos(site, collectionPhotoUrls(works, 4));
+  // Las destacadas solo alimentan las fotos de portada y la tira; la grilla muestra todas.
+  const highlights = featured.length ? featured : projects.slice(0, 3);
+  const heroPhotos = homeHeroPhotos(site, collectionPhotoUrls(highlights, 4));
   const hasHero = heroPhotos.length > 0;
   const showWho = Boolean(site.bio || site.portrait_url || site.philosophy);
-  const bandMedia = showReel(theme, "home") ? reelMedia(site, collectionMediaUrls(works)) : [];
+  const bandMedia = showReel(theme, "home") ? reelMedia(site, collectionMediaUrls(highlights)) : [];
   const headline = (site.tagline || "").trim();
   const title = splitHeroTitle(headline);
 
@@ -154,12 +155,12 @@ export default async function HomePage() {
             </Link>
           </div>
         </Reveal>
-        {works.length ? (
-          <WorksGrid projects={works} />
+        {projects.length ? (
+          <WorksGrid projects={projects} />
         ) : (
           <EmptyFrame kicker={labels.archive} title="El archivo se actualiza con cada encargo." />
         )}
-        {works.length ? (
+        {projects.length ? (
           <div className="mt-14 md:hidden">
             <Link
               href="/proyectos"
