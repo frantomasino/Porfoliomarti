@@ -23,7 +23,11 @@ export function Footer({
 
   const labels = siteLabels(site);
   const intro = contactIntro(labels);
-  const waHref = site.phone ? whatsappUrl(site.phone) : "";
+  const studioTitle = site.studio_name || site.full_name;
+  const defaultWaText = studioTitle
+    ? `Hola ${studioTitle}, quisiera hacer una consulta.`
+    : "Hola, quisiera hacer una consulta.";
+  const waHref = site.phone ? whatsappUrl(site.phone, defaultWaText) : "";
 
   return (
     <footer
@@ -32,7 +36,7 @@ export function Footer({
     >
       <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-16">
         {!shouldHideCta ? (
-          <div className="flex flex-col items-start justify-between gap-6 border-b border-line py-12 md:flex-row md:items-center md:py-14">
+          <div className="flex flex-col items-start justify-between gap-5 border-b border-line py-9 md:flex-row md:items-center md:py-10">
             <p className="max-w-xl text-sm leading-relaxed text-stone">{intro}</p>
             <Link
               href="/contacto"
@@ -44,7 +48,7 @@ export function Footer({
           </div>
         ) : null}
 
-        <div className="flex flex-col items-center py-14 text-center md:py-20">
+        <div className="flex flex-col items-center py-10 text-center md:py-14">
           {site.logo_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -61,18 +65,6 @@ export function Footer({
           <p className="mt-4 text-[11px] uppercase tracking-[0.22em] text-stone">
             {[site.full_name, site.profession].filter(Boolean).join(" · ")}
           </p>
-
-          {!shouldHideCta ? (
-            <p className="mt-6 text-xs text-stone">
-              ¿Tenés un proyecto en mente?{" "}
-              <Link
-                href="/contacto"
-                className="border-b border-ink/30 pb-0.5 text-ink transition-colors hover:border-ink"
-              >
-                {labels.conversemos || "Hablemos"} ↗
-              </Link>
-            </p>
-          ) : null}
 
           <nav
             aria-label="Navegación del pie"

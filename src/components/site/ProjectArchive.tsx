@@ -6,7 +6,7 @@ import { ProjectCard } from "@/components/site/ProjectCard";
 import type { Project } from "@/lib/types";
 import { cx } from "@/lib/utils";
 
-export function WorksGrid({ projects }: { projects: Project[] }) {
+export function WorksGrid({ projects, viewLabel }: { projects: Project[]; viewLabel?: string }) {
   return (
     <div
       className={
@@ -16,13 +16,13 @@ export function WorksGrid({ projects }: { projects: Project[] }) {
       }
     >
       {projects.map((project, index) => (
-        <ProjectCard key={project.id} project={project} index={index} />
+        <ProjectCard key={project.id} project={project} index={index} viewLabel={viewLabel} />
       ))}
     </div>
   );
 }
 
-export function ProjectArchive({ projects }: { projects: Project[] }) {
+export function ProjectArchive({ projects, viewLabel }: { projects: Project[]; viewLabel?: string }) {
   const categories = useMemo(
     () => ["Todas", ...Array.from(new Set(projects.map((project) => project.category)))],
     [projects],
@@ -53,7 +53,7 @@ export function ProjectArchive({ projects }: { projects: Project[] }) {
       ) : null}
       {projects.length ? (
         <div className="mt-16 md:mt-20">
-          <WorksGrid projects={visible} />
+          <WorksGrid projects={visible} viewLabel={viewLabel} />
         </div>
       ) : (
         <EmptyFrame kicker="Archivo" title="El archivo se actualiza con cada encargo." />

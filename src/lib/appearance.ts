@@ -139,6 +139,10 @@ export function contactIntro(labels: SiteLabels) {
   return text;
 }
 
+export function whatsappMessage(_labels?: SiteLabels) {
+  return "Hola! Quisiera realizar una consulta sobre un proyecto de arquitectura e interiorismo. Me gustaría recibir más información. Gracias!";
+}
+
 export function processSteps(labels: SiteLabels) {
   return [
     { title: labels.how_1_title, body: labels.how_1_body },

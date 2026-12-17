@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ProjectViewer } from "@/components/site/ProjectViewer";
 import { SiteShell } from "@/components/site/SiteShell";
-import { siteLabels } from "@/lib/appearance";
+import { contactIntro, siteLabels } from "@/lib/appearance";
 import { getProjectBySlug, getPublishedProjects, getSiteProfile } from "@/lib/content";
 import { breadcrumbJsonLd, projectDescription, projectJsonLd, publicPageMetadata } from "@/lib/seo";
 
@@ -94,7 +94,7 @@ export default async function ProjectPage({
       <section className="border-t border-line bg-[#dad6cd] text-ink">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 py-12 md:flex-row md:items-center md:px-12 lg:px-16">
           <p className="max-w-xl text-sm leading-relaxed text-ink/85">
-            Contame el espacio y lo que necesitás. Te respondo a la brevedad por WhatsApp o mail.
+            {contactIntro(labels)}
           </p>
           <Link
             href="/contacto"

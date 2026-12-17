@@ -76,7 +76,7 @@ export function ContactForm({
   return (
     <form onSubmit={onSubmit} className="grid gap-5">
       <h2 className="font-serif text-[1.65rem] font-light leading-snug text-ink sm:text-[1.85rem]">
-        Contame un poco más
+        Contanos un poco más
       </h2>
 
       <label className="grid gap-2 text-[10px] uppercase tracking-[0.2em] text-stone">

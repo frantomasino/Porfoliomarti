@@ -16,7 +16,7 @@ export function HowWeWork({
   if (!steps.length) return null;
 
   return (
-    <section id="servicios" className="scroll-mt-24 px-6 py-20 md:px-12 md:py-28 lg:px-16">
+    <section id="servicios" className="scroll-mt-24 px-6 pb-14 pt-10 md:px-12 md:pb-16 md:pt-14 lg:px-16">
       <div className="mx-auto max-w-7xl border-b border-ink/15 pb-8 md:pb-12">
         {labels.how_works_kicker?.trim() ? (
           <p className="mb-4 text-[11px] uppercase tracking-[0.22em] text-bronze">
@@ -35,7 +35,7 @@ export function HowWeWork({
               delay={index * 90}
               className="border-b border-ink/15 md:border-r md:[&:nth-child(3n)]:border-r-0"
             >
-              <article className="px-0 py-10 md:px-10 md:py-12">
+              <article className="px-0 py-8 md:px-10 md:py-10">
                 <p className="font-serif text-xs tracking-[0.15em] text-stone">
                   {String(index + 1).padStart(2, "0")}
                 </p>

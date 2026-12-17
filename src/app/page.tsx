@@ -139,7 +139,7 @@ export default async function HomePage() {
 
       <section
         id="obras"
-        className="mx-auto max-w-7xl scroll-mt-28 px-6 pb-24 pt-16 md:px-12 md:pb-36 md:pt-32 lg:px-16"
+        className="mx-auto max-w-7xl scroll-mt-28 px-6 pb-14 pt-16 md:px-12 md:pb-20 md:pt-32 lg:px-16"
         style={sectionStyle(theme, "works")}
       >
         <Reveal>

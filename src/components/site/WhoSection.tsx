@@ -15,7 +15,9 @@ export function WhoSection({
 
   return (
     <section
-      className={`mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:gap-20 md:px-12 md:py-28 lg:px-16 ${
+      className={`mx-auto grid max-w-6xl items-center px-6 md:gap-20 md:px-12 lg:px-16 ${
+        compact ? "gap-8 py-10 md:py-16" : "gap-12 py-16 md:py-28"
+      } ${
         hasPortrait ? "md:grid-cols-[0.88fr_1.12fr]" : ""
       }`}
     >
@@ -33,7 +35,7 @@ export function WhoSection({
             />
           </div>
           <figcaption className="mt-3 text-[10px] uppercase tracking-[0.22em] text-stone">
-            Un detalle del estudio
+            {labels.studio_detail}
           </figcaption>
         </figure>
       ) : null}

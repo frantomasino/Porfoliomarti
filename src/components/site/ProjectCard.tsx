@@ -7,15 +7,20 @@ import { projectPhotoUrls } from "@/lib/media";
 import type { Project } from "@/lib/types";
 import { statusLabel } from "@/lib/utils";
 
+// En la tarjeta alcanzan unas pocas fotos; la galería completa se ve adentro de cada obra.
+const MAX_CARD_PHOTOS = 5;
+
 export function ProjectCard({
   project,
   index,
+  viewLabel = "Ver obra",
 }: {
   project: Project;
   index?: number;
+  viewLabel?: string;
 }) {
   const number = String((index ?? 0) + 1).padStart(2, "0");
-  const photos = projectPhotoUrls(project);
+  const photos = projectPhotoUrls(project).slice(0, MAX_CARD_PHOTOS);
   const href = `/proyectos/${project.slug}`;
   const meta = [statusLabel(project.status), project.location].filter(Boolean).join(" · ");
 
@@ -25,6 +30,7 @@ export function ProjectCard({
         <Slideshow
           photos={photos}
           alt={project.title}
+          priorityFirst={(index ?? 0) < 2}
           className="work-shot aspect-[4/5] w-full bg-ink md:aspect-[4/3]"
           empty={
             <div className="flex h-full items-end bg-ivory px-6 py-6">
@@ -44,7 +50,7 @@ export function ProjectCard({
               {meta ? <span className="mt-1 block text-[9px] text-ivory/85">{meta}</span> : null}
             </span>
             <span className="work-ver absolute bottom-4 right-4 z-[1] inline-flex items-center gap-2 border border-ivory/35 bg-ink/25 px-3 py-2 text-[9px] uppercase tracking-[0.18em] text-ivory backdrop-blur-[4px] md:bottom-5 md:right-5">
-              Ver obra
+              {viewLabel}
               <span className="work-ver-line" aria-hidden />
             </span>
           </Link>

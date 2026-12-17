@@ -8,12 +8,14 @@ import { useState } from "react";
 export function Slideshow({
   photos,
   alt,
+  priorityFirst = true,
   className,
   empty,
   children,
 }: {
   photos: string[];
   alt: string;
+  priorityFirst?: boolean;
   className?: string;
   empty?: React.ReactNode;
   children?: React.ReactNode;
@@ -40,7 +42,7 @@ export function Slideshow({
               <Photo
                 src={src}
                 alt={alt}
-                priority={photoIndex === 0}
+                priority={priorityFirst && photoIndex === 0}
                 className="slide-zoom absolute inset-0 h-full w-full object-cover"
               />
             </div>

@@ -467,6 +467,20 @@ export function SiteForm({ embedded = false }: { embedded?: boolean } = {}) {
             <Field label="Notas">
               <input className={fieldClass} value={labels.notes} onChange={(e) => updateLabel("notes", e.target.value)} />
             </Field>
+            <Field label="Ver obra (botón de cada tarjeta)">
+              <input className={fieldClass} value={labels.view_work} onChange={(e) => updateLabel("view_work", e.target.value)} />
+            </Field>
+            <Field label="Leyenda de la foto de Nosotros" className="md:col-span-2">
+              <input className={fieldClass} value={labels.studio_detail} onChange={(e) => updateLabel("studio_detail", e.target.value)} />
+            </Field>
+            <Field label="Mensaje de WhatsApp (sale escrito al tocar el botón o el número)" className="md:col-span-3">
+              <textarea
+                rows={3}
+                className={fieldClass}
+                value={labels.whatsapp_message}
+                onChange={(e) => updateLabel("whatsapp_message", e.target.value)}
+              />
+            </Field>
             <Field label="Texto de contacto" className="md:col-span-3">
               <textarea
                 rows={3}

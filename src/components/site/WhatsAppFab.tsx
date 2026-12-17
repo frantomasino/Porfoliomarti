@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { cx, whatsappUrl } from "@/lib/utils";
 
-export function WhatsAppFab({ phone }: { phone: string }) {
-  const href = whatsappUrl(phone);
+export function WhatsAppFab({ phone, message }: { phone: string; message?: string }) {
+  const href = whatsappUrl(phone, message);
   const lastY = useRef(0);
   const [hidden, setHidden] = useState(true);
 

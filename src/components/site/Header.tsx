@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { whatsappMessage } from "@/lib/appearance";
 import { cx, mailtoUrl, whatsappUrl } from "@/lib/utils";
 import type { SiteLabels } from "@/lib/types";
 import type { CSSProperties } from "react";
@@ -25,7 +26,7 @@ export function Header({ name, profession, instagram, logoUrl, home = false, pho
   const [scrolled, setScrolled] = useState(false);
   const [live, setLive] = useState(false);
   const overHero = Boolean(live && home && !scrolled && !open);
-  const wa = whatsappUrl(phone);
+  const wa = whatsappUrl(phone, whatsappMessage(labels));
   const mail = mailtoUrl(email);
   const links = [
     ...(!home && pathname !== "/" ? [{ href: "/", label: "Inicio" }] : []),

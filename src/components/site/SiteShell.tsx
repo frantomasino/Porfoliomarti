@@ -1,7 +1,7 @@
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { WhatsAppFab } from "@/components/site/WhatsAppFab";
-import { mergeTheme, sectionStyle, siteLabels } from "@/lib/appearance";
+import { mergeTheme, sectionStyle, siteLabels, whatsappMessage } from "@/lib/appearance";
 import type { SiteProfile } from "@/lib/types";
 import { ViewTransition } from "react";
 
@@ -32,7 +32,7 @@ export function SiteShell({
         <main className="flex-1">{children}</main>
       </ViewTransition>
       <Footer site={site} palette={sectionStyle(theme, "footer")} />
-      <WhatsAppFab phone={site.phone} />
+      <WhatsAppFab phone={site.phone} message={whatsappMessage(siteLabels(site))} />
     </div>
   );
 }
