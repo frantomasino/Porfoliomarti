@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Cormorant_Garamond, EB_Garamond, Outfit, Playfair_Display } from "next/font/google";
+import { Bodoni_Moda, Cormorant_Garamond, EB_Garamond, Outfit } from "next/font/google";
+// import { Playfair_Display } from "next/font/google";
 import { JsonLd } from "@/components/site/JsonLd";
 import { getSiteProfile } from "@/lib/content";
 import { mergeTheme, themeStyle } from "@/lib/appearance";
@@ -36,13 +37,13 @@ const garamond = EB_Garamond({
   display: "swap",
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
+// const playfair = Playfair_Display({
+//   variable: "--font-playfair",
+//   subsets: ["latin"],
+//   weight: ["400", "500"],
+//   style: ["normal", "italic"],
+//   display: "swap",
+// });
 
 export const revalidate = 120;
 
@@ -98,7 +99,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${outfit.variable} ${cormorant.variable} ${bodoni.variable} ${garamond.variable} ${playfair.variable} h-full antialiased`}
+      className={`${outfit.variable} ${cormorant.variable} ${bodoni.variable} ${garamond.variable} h-full antialiased`}
       style={themeStyle(mergeTheme(site.theme))}
     >
       <body className="min-h-full bg-paper text-ink">
