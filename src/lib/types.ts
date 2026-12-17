@@ -9,6 +9,9 @@ export type SiteLabels = {
   contact: string;
   conversemos: string;
   see_works: string;
+  view_work: string;
+  studio_detail: string;
+  whatsapp_message: string;
   know_more: string;
   services: string;
   how_works: string;

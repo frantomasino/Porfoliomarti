@@ -86,6 +86,10 @@ export const defaultLabels: SiteLabels = {
   contact: "Contacto",
   conversemos: "Conversemos",
   see_works: "Ver obras",
+  view_work: "Ver obra",
+  studio_detail: "Detalle del estudio",
+  whatsapp_message:
+    "Hola! Quisiera realizar una consulta sobre un proyecto de arquitectura e interiorismo. Me gustaría recibir más información. Gracias!",
   know_more: "Conocer más",
   services: "Servicios",
   how_works: "Cómo trabajamos",
@@ -118,7 +122,7 @@ export function mergeTheme(input?: Partial<SiteTheme> | null): SiteTheme {
   };
 }
 
-function cleanUrls(value: unknown) {
+function cleanUrls(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   return value.filter((url): url is string => typeof url === "string" && Boolean(url.trim()));
 }
@@ -139,8 +143,11 @@ export function contactIntro(labels: SiteLabels) {
   return text;
 }
 
-export function whatsappMessage(_labels?: SiteLabels) {
-  return "Hola! Quisiera realizar una consulta sobre un proyecto de arquitectura e interiorismo. Me gustaría recibir más información. Gracias!";
+export function whatsappMessage(labels?: SiteLabels) {
+  return (
+    labels?.whatsapp_message?.trim() ||
+    defaultLabels.whatsapp_message
+  );
 }
 
 export function processSteps(labels: SiteLabels) {
